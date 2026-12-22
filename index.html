@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de vida</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="hello">
+      <p class="date" id="date"></p>
+      <h1 id="greeting">Hola</h1>
+    </div>
+    <div class="top-right">
+      <div class="weather" id="weather" title="El tiempo"></div>
+      <button class="icon-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+      <button class="icon-btn" id="settingsBtn" title="Ajustes" aria-label="Ajustes">⚙</button>
+    </div>
+  </header>
+
+  <p class="summary" id="summary"></p>
+  <p class="demo-badge" id="demoBadge">Datos de ejemplo · las conexiones reales llegan en la Fase 2</p>
+
+  <section class="counters" id="counters"></section>
+
+  <main class="grid" id="grid">
+    <section class="card" id="routineCard">
+      <h2>Mi rutina de hoy</h2>
+      <ul class="events" id="events"></ul>
+    </section>
+
+    <section class="card" id="mailCard">
+      <h2>Correos importantes</h2>
+      <ul class="mails" id="mails"></ul>
+      <p class="muted small" id="mailNote"></p>
+    </section>
+
+    <section class="card" id="tasksCard">
+      <h2>Tareas</h2>
+      <form class="add-task" id="taskForm">
+        <input id="taskInput" type="text" placeholder="Añadir una tarea…" autocomplete="off" maxlength="140" aria-label="Nueva tarea">
+        <button type="submit">Añadir</button>
+      </form>
+      <ul class="tasks" id="tasks"></ul>
+    </section>
+
+    <section class="card" id="linksCard">
+      <h2>Accesos directos</h2>
+      <div class="links" id="links"></div>
+    </section>
+  </main>
+
+  <footer class="foot muted small">Panel de vida · tus datos se guardan solo en este navegador</footer>
+</div>
+
+<!-- Asistente de bienvenida / ajustes -->
+<div class="overlay" id="overlay" hidden>
+  <form class="wizard" id="wizard" autocomplete="off">
+    <div class="steps-dots" id="dots"></div>
+    <div id="wizardBody"></div>
+    <div class="wizard-actions">
+      <button type="button" class="ghost" id="backBtn">Atrás</button>
+      <button type="submit" id="nextBtn">Siguiente</button>
+    </div>
+    <p class="muted small reset-row" id="resetRow" hidden>
+      <button type="button" class="link-btn" id="resetBtn">Borrar todos mis datos de este navegador</button>
+    </p>
+  </form>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
